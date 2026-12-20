@@ -11,81 +11,35 @@
 <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
 <style>
   :root {
-    --bg: #fffaf0;
-    --card: #ffffff;
-    --line: #f0d9a8;
-    --txt: #2b2416;
-    --dim: #8a7a5c;
-    --mango: #f5a623;
-    --mango-deep: #d48806;
-    --mango-soft: #fff7e6;
-    --ok: #16a34a;
-    --bad: #dc2626;
-    --warn: #d97706;
-    --re: #7e22ce;
-    --black: #111827;
-    --ce: #eab308;
-    --se: #c026d3;
+    --bg: #fffaf0; --card: #ffffff; --line: #f0d9a8; --txt: #2b2416; --dim: #8a7a5c;
+    --mango: #f5a623; --mango-deep: #d48806; --mango-soft: #fff7e6;
+    --ok: #16a34a; --bad: #dc2626; --warn: #d97706;
+    --re: #7e22ce; --black: #111827; --ce: #eab308; --se: #c026d3;
   }
   * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-    background: var(--bg);
-    color: var(--txt);
-  }
-  header {
-    display: flex;
-    flex-direction: column;
-    padding: 0;
-    background: var(--card);
-    border-bottom: 2px solid var(--mango);
-    position: sticky;
-    top: 0;
-    z-index: 10;
-  }
-  .header-top {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 10px 20px 6px;
-  }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--bg); color: var(--txt); }
+  header { display: flex; flex-direction: column; padding: 0; background: var(--card); border-bottom: 2px solid var(--mango); position: sticky; top: 0; z-index: 10; }
+  .header-top { display: flex; align-items: center; gap: 12px; padding: 10px 20px 6px; }
   header .brand { display: flex; align-items: baseline; gap: 8px; flex-shrink: 0; }
   header h1 { font-size: 18px; margin: 0; color: var(--mango-deep); font-weight: 800; letter-spacing: .5px; }
   header .subtitle { font-size: 12px; color: var(--dim); }
   .userbox { margin-left: auto; font-size: 13px; display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
   nav { display: flex; width: 100%; border-top: 1px solid var(--line); }
-  nav button {
-    flex: 1; background: transparent; border: none;
-    border-bottom: 3px solid transparent; color: var(--dim);
-    padding: 10px 0; cursor: pointer; font-size: 14px;
-    text-align: center; white-space: nowrap; border-radius: 0;
-  }
+  nav button { flex: 1; background: transparent; border: none; border-bottom: 3px solid transparent; color: var(--dim); padding: 10px 0; cursor: pointer; font-size: 14px; text-align: center; white-space: nowrap; border-radius: 0; }
   nav button:hover { color: var(--mango-deep); background: var(--mango-soft); }
   nav button.on { color: var(--mango-deep); font-weight: 700; border-bottom-color: var(--mango-deep); background: var(--mango-soft); }
   main { max-width: 1100px; margin: 0 auto; padding: 20px; }
   .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px; margin-bottom: 16px; }
-  .prob-item {
-    display: flex; justify-content: space-between; align-items: center;
-    padding: 12px 14px; border: 1px solid var(--line); border-radius: 8px;
-    margin-bottom: 8px; cursor: pointer; background: #fff;
-  }
+  .prob-item { display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; border: 1px solid var(--line); border-radius: 8px; margin-bottom: 8px; cursor: pointer; background: #fff; }
   .prob-item:hover { border-color: var(--mango); background: var(--mango-soft); }
   .prob-item .actions { display: flex; gap: 8px; align-items: center; }
   .tag { font-size: 12px; color: var(--dim); }
   .md h1, .md h2, .md h3 { color: var(--mango-deep); }
   .md pre { background: var(--mango-soft); padding: 12px; border-radius: 8px; overflow: auto; border: 1px solid var(--line); }
   .md code { background: var(--mango-soft); padding: 2px 5px; border-radius: 4px; }
-  textarea {
-    width: 100%; min-height: 220px; background: #fffdf7; color: var(--txt);
-    border: 1px solid var(--line); border-radius: 8px; padding: 12px;
-    font-family: ui-monospace, monospace; font-size: 13px;
-  }
+  textarea { width: 100%; min-height: 220px; background: #fffdf7; color: var(--txt); border: 1px solid var(--line); border-radius: 8px; padding: 12px; font-family: ui-monospace, monospace; font-size: 13px; }
   textarea:focus { outline: 2px solid var(--mango); border-color: var(--mango); }
-  select, button.btn {
-    background: var(--mango-deep); color: #fff; border: none; padding: 8px 16px;
-    border-radius: 8px; cursor: pointer; font-size: 14px;
-  }
+  select, button.btn { background: var(--mango-deep); color: #fff; border: none; padding: 8px 16px; border-radius: 8px; cursor: pointer; font-size: 14px; }
   button.btn:hover { background: #b97405; }
   button.btn.danger { background: var(--bad); }
   button.btn.danger:hover { background: #b91c1c; }
@@ -95,12 +49,8 @@
   th, td { border-bottom: 1px solid var(--line); padding: 10px 8px; text-align: left; }
   th { color: var(--mango-deep); background: var(--mango-soft); }
   .verdict { font-weight: 700; }
-  .AC { color: var(--ok); }
-  .WA { color: var(--bad); }
-  .RE { color: var(--re); }
-  .TLE, .MLE, .UKE { color: var(--black); }
-  .CE { color: var(--ce); }
-  .SE { color: var(--se); }
+  .AC { color: var(--ok); } .WA { color: var(--bad); } .RE { color: var(--re); }
+  .TLE, .MLE, .UKE { color: var(--black); } .CE { color: var(--ce); } .SE { color: var(--se); }
   .pending { color: var(--warn); }
   .discuss-item { border: 1px solid var(--line); border-radius: 8px; padding: 12px; margin-bottom: 10px; background: #fff; }
   .discuss-item .meta { font-size: 12px; color: var(--dim); margin-bottom: 6px; }
@@ -108,36 +58,21 @@
   .modal { position: fixed; inset: 0; background: rgba(43,36,22,.4); display: flex; align-items: center; justify-content: center; z-index: 20; }
   .modal .card { max-width: 800px; width: 90%; max-height: 85vh; overflow: auto; }
   .auth-form { display: flex; flex-direction: column; gap: 10px; max-width: 360px; margin: 0 auto; }
-  .auth-form input {
-    padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px;
-    font-size: 14px; background: #fff; color: var(--txt);
-  }
+  .auth-form input { padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; font-size: 14px; background: #fff; color: var(--txt); }
   .auth-form input:focus { outline: 2px solid var(--mango); border-color: var(--mango); }
-  .auth-form button {
-    background: var(--mango-deep); color: #fff; border: none; padding: 10px;
-    border-radius: 8px; cursor: pointer; font-size: 14px;
-  }
+  .auth-form button { background: var(--mango-deep); color: #fff; border: none; padding: 10px; border-radius: 8px; cursor: pointer; font-size: 14px; }
   .auth-form button:hover { background: #b97405; }
   .auth-msg { font-size: 13px; color: var(--dim); text-align: center; }
-
   .admin-form { display: flex; flex-direction: column; gap: 12px; }
   .admin-form label { font-size: 13px; color: var(--dim); display: block; margin-bottom: 4px; }
-  .admin-form input[type="text"], .admin-form input[type="number"] {
-    width: 100%; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px;
-    font-size: 14px; background: #fff; color: var(--txt);
-  }
+  .admin-form input[type="text"], .admin-form input[type="number"] { width: 100%; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; font-size: 14px; background: #fff; color: var(--txt); }
   .admin-form textarea { min-height: 120px; }
   .test-row { display: flex; gap: 8px; align-items: flex-start; margin-bottom: 8px; }
   .test-row textarea { min-height: 60px; flex: 1; }
   .test-row button { flex-shrink: 0; }
   .test-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
-
   .judge-grid { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
-  .judge-box {
-    position: relative; width: 96px; height: 72px; border: 2px solid var(--line);
-    border-radius: 8px; display: flex; align-items: center; justify-content: center;
-    font-weight: 700; font-size: 14px; background: #fff;
-  }
+  .judge-box { position: relative; width: 96px; height: 72px; border: 2px solid var(--line); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; background: #fff; }
   .judge-box .idx { position: absolute; top: 4px; left: 6px; font-size: 11px; font-weight: 600; color: var(--dim); }
   .judge-box.AC { border-color: var(--ok); color: var(--ok); background: #ecfdf3; }
   .judge-box.WA { border-color: var(--bad); color: var(--bad); background: #fef2f2; }
@@ -146,31 +81,24 @@
   .judge-box.CE { border-color: var(--ce); color: #a16207; background: #fefce8; }
   .judge-box.SE { border-color: var(--se); color: var(--se); background: #fdf4ff; }
   .judge-box.pending { border-color: var(--warn); color: var(--warn); background: #fffbeb; }
-
   .difficulty { display: inline-block; font-size: 12px; font-weight: 700; padding: 1px 8px; border-radius: 4px; line-height: 1.6; white-space: nowrap; }
-  .difficulty.none   { color: #6b7280; background: #f3f4f6; }
-  .difficulty.red    { color: #dc2626; background: #fee2e2; }
+  .difficulty.none { color: #6b7280; background: #f3f4f6; }
+  .difficulty.red { color: #dc2626; background: #fee2e2; }
   .difficulty.orange { color: #d97706; background: #fef3c7; }
   .difficulty.yellow { color: #a16207; background: #fef9c3; }
-  .difficulty.green  { color: #15803d; background: #dcfce7; }
-  .difficulty.blue   { color: #1d4ed8; background: #dbeafe; }
+  .difficulty.green { color: #15803d; background: #dcfce7; }
+  .difficulty.blue { color: #1d4ed8; background: #dbeafe; }
   .difficulty.purple { color: #7e22ce; background: #f3e8ff; }
-  .difficulty.black  { color: #111827; background: #e5e7eb; }
-
+  .difficulty.black { color: #111827; background: #e5e7eb; }
   .admin-name { font-weight: 800; color: #7e22ce; }
+  #fireworks { position: fixed; inset: 0; pointer-events: none; z-index: 999; }
 </style>
 </head>
 <body>
 <header>
   <div class="header-top">
-    <div class="brand">
-      <h1>CGOI</h1>
-      <span class="subtitle">C++小游戏大全OJ</span>
-    </div>
-    <div class="userbox">
-      <span id="userLabel">未登录</span>
-      <button class="btn" id="authBtn">登录 / 注册</button>
-    </div>
+    <div class="brand"><h1>CGOI</h1><span class="subtitle">C++小游戏大全OJ</span></div>
+    <div class="userbox"><span id="userLabel">未登录</span><button class="btn" id="authBtn">登录 / 注册</button></div>
   </div>
   <nav>
     <button data-view="problems" class="on">题目</button>
@@ -178,7 +106,6 @@
     <button data-view="discuss">讨论区</button>
   </nav>
 </header>
-
 <main>
   <section id="view-problems">
     <div class="card">
@@ -189,7 +116,6 @@
       <div id="problemList" style="margin-top:12px"></div>
     </div>
   </section>
-
   <section id="view-problem" class="hidden">
     <div class="card">
       <button class="btn" onclick="show('problems')">返回</button>
@@ -212,7 +138,6 @@
       <div id="judgeResult"></div>
     </div>
   </section>
-
   <section id="view-submissions" class="hidden">
     <div class="card">
       <h3>评测记录</h3>
@@ -222,7 +147,6 @@
       </table>
     </div>
   </section>
-
   <section id="view-discuss" class="hidden">
     <div class="card">
       <h3>讨论区</h3>
@@ -235,18 +159,15 @@
     </div>
   </section>
 </main>
-
 <div id="modalRoot"></div>
+<canvas id="fireworks" class="hidden"></canvas>
 
 <script>
 const SUPABASE_URL = "https://secjxmrribmllhhxpgjw.supabase.co";
-const SUPABASE_ANON_KEY = "sb_publishable_0hVQoANMy74D8Gx8teHZdw_iy2iYiUb";
+const SUPABASE_ANON_KEY = "sb_publishable_0hVQoANMy74D8G8teHZdw_iy2iYiUb";
 const EMAIL_DOMAIN = "@cgoi.local";
 
-const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
-  db: { schema: "oj" }
-});
-
+const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, { db: { schema: "oj" } });
 const $ = id => document.getElementById(id);
 let currentUser = null;
 let currentProfile = null;
@@ -254,12 +175,8 @@ let currentProblem = null;
 let solvedSet = new Set();
 
 function show(view) {
-  ["problems","problem","submissions","discuss"].forEach(v => {
-    $("view-"+v).classList.toggle("hidden", v !== view);
-  });
-  document.querySelectorAll("nav button").forEach(b =>
-    b.classList.toggle("on", b.dataset.view === view)
-  );
+  ["problems","problem","submissions","discuss"].forEach(v => $("view-"+v).classList.toggle("hidden", v !== view));
+  document.querySelectorAll("nav button").forEach(b => b.classList.toggle("on", b.dataset.view === view));
   if (view === "submissions") loadSubmissions();
   if (view === "discuss") loadDiscuss();
 }
@@ -267,32 +184,20 @@ document.querySelectorAll("nav button").forEach(b => b.onclick = () => show(b.da
 
 function renderMarkdown(el, text) {
   el.innerHTML = marked.parse(text);
-  renderMathInElement(el, {
-    delimiters: [
-      { left: "$$", right: "$$", display: true },
-      { left: "$", right: "$", display: false }
-    ]
-  });
+  renderMathInElement(el, { delimiters: [{ left: "$$", right: "$$", display: true }, { left: "$", right: "$", display: false }] });
 }
 
-/* ========== 等级与颜色 ========== */
 function levelFromExp(exp) { return Math.floor(exp / 10) + 1; }
 function levelColor(level) {
   const t = Math.min(1, Math.max(0, (level - 1) / 99));
-  const r = Math.round(59 + (168 - 59) * t);
-  const g = Math.round(130 + (85 - 130) * t);
-  const b = Math.round(246 + (247 - 246) * t);
-  return `rgb(${r},${g},${b})`;
+  return `rgb(${Math.round(59 + 109 * t)},${Math.round(130 - 45 * t)},${Math.round(246 + t)})`;
 }
 async function refreshUserLabel() {
   if (!currentUser) {
-    $("userLabel").textContent = "未登录";
-    $("userLabel").style.color = "";
-    $("addProblemBtn").classList.add("hidden");
-    return;
+    $("userLabel").textContent = "未登录"; $("userLabel").style.color = "";
+    $("addProblemBtn").classList.add("hidden"); return;
   }
-  const { data } = await sb.from("users")
-    .select("username,exp,is_admin").eq("id", currentUser.id).single();
+  const { data } = await sb.from("users").select("username,exp,is_admin").eq("id", currentUser.id).single();
   if (data) {
     currentProfile = data;
     const lv = levelFromExp(data.exp);
@@ -306,196 +211,92 @@ async function refreshUserLabel() {
   }
 }
 
-/* ========== 难度颜色映射（洛谷风格） ========== */
 function diffInfo(p) {
   const diff = p.difficulty || "暂无评定";
-  const map = {
-    "入门": "red",
-    "普及-": "orange",
-    "普及/提高-": "yellow",
-    "普及+/提高": "green",
-    "提高+/省选-": "blue",
-    "省选/NOI-": "purple",
-    "NOI/NOI+/CTSC": "black",
-    "暂无评定": "none"
-  };
-  const cls = map[diff] || "none";
-  return { diff, cls: "difficulty " + cls };
+  const map = { "入门": "red", "普及-": "orange", "普及/提高-": "yellow", "普及+/提高": "green", "提高+/省选-": "blue", "省选/NOI-": "purple", "NOI/NOI+/CTSC": "black", "暂无评定": "none" };
+  return { diff, cls: "difficulty " + (map[diff] || "none") };
 }
 
-/* ========== 登录 / 注册（仅用户名 + 密码） ========== */
 function openAuthModal() {
   const modal = document.createElement("div");
   modal.className = "modal";
-  modal.innerHTML = `
-    <div class="card">
-      <h3>登录 / 注册</h3>
-      <div class="auth-form">
-        <input id="authUsername" type="text" placeholder="用户名">
-        <input id="authPassword" type="password" placeholder="密码">
-        <button id="registerBtn">注册</button>
-        <button id="loginBtn">登录</button>
-        <div class="auth-msg" id="authMsg"></div>
-      </div>
-      <button class="btn" style="margin-top:12px" onclick="this.closest('.modal').remove()">关闭</button>
-    </div>`;
+  modal.innerHTML = `<div class="card"><h3>登录 / 注册</h3><div class="auth-form">
+    <input id="authUsername" type="text" placeholder="用户名">
+    <input id="authPassword" type="password" placeholder="密码">
+    <button id="registerBtn">注册</button>
+    <button id="loginBtn">登录</button>
+    <div class="auth-msg" id="authMsg"></div>
+  </div><button class="btn" style="margin-top:12px" onclick="this.closest('.modal').remove()">关闭</button></div>`;
   $("modalRoot").appendChild(modal);
 
   $("registerBtn").onclick = async () => {
-    const username = $("authUsername").value.trim();
-    const password = $("authPassword").value;
+    const username = $("authUsername").value.trim(), password = $("authPassword").value;
     if (!username || !password) return $("authMsg").textContent = "请填写用户名和密码";
     if (username.includes("@")) return $("authMsg").textContent = "用户名不能包含 @";
-
     const email = username + EMAIL_DOMAIN;
     $("authMsg").textContent = "注册中...";
-
     const { data, error } = await sb.auth.signUp({ email, password });
     if (error) return $("authMsg").textContent = "注册失败: " + error.message;
-
-    if (data.user) {
-      await sb.from("users").upsert({
-        id: data.user.id, username, exp: 0
-      }, { onConflict: "id" });
-    }
-
-    if (data.session) {
-      currentUser = data.user;
-      await refreshUserLabel();
-      await renderProblemList();
-      modal.remove();
-    } else {
-      $("authMsg").textContent = "注册成功，请直接登录";
-    }
+    if (data.user) await sb.from("users").upsert({ id: data.user.id, username, exp: 0 }, { onConflict: "id" });
+    if (data.session) { currentUser = data.user; await refreshUserLabel(); await renderProblemList(); modal.remove(); }
+    else $("authMsg").textContent = "注册成功，请直接登录";
   };
-
   $("loginBtn").onclick = async () => {
-    const username = $("authUsername").value.trim();
-    const password = $("authPassword").value;
+    const username = $("authUsername").value.trim(), password = $("authPassword").value;
     if (!username || !password) return $("authMsg").textContent = "请填写用户名和密码";
-
-    const email = username + EMAIL_DOMAIN;
-    const { data, error } = await sb.auth.signInWithPassword({ email, password });
+    const { data, error } = await sb.auth.signInWithPassword({ email: username + EMAIL_DOMAIN, password });
     if (error) return $("authMsg").textContent = "登录失败: " + error.message;
-
-    currentUser = data.user;
-    await refreshUserLabel();
-    await renderProblemList();
-    modal.remove();
+    currentUser = data.user; await refreshUserLabel(); await renderProblemList(); modal.remove();
   };
 }
 $("authBtn").onclick = openAuthModal;
 
-/* ========== 管理员：添加 / 删除题目 ========== */
 $("addProblemBtn").onclick = () => openAddProblemModal();
-
 function openAddProblemModal() {
   const modal = document.createElement("div");
   modal.className = "modal";
-  modal.innerHTML = `
-    <div class="card">
-      <h3>添加题目</h3>
-      <div class="admin-form">
-        <div>
-          <label>题号</label>
-          <input type="text" id="npId" placeholder="例如 P1001">
-        </div>
-        <div>
-          <label>标题</label>
-          <input type="text" id="npTitle">
-        </div>
-        <div>
-          <label>难度</label>
-          <select id="npDifficulty">
-            <option value="暂无评定">暂无评定</option>
-            <option value="入门">入门</option>
-            <option value="普及-">普及-</option>
-            <option value="普及/提高-">普及/提高-</option>
-            <option value="普及+/提高">普及+/提高</option>
-            <option value="提高+/省选-">提高+/省选-</option>
-            <option value="省选/NOI-">省选/NOI-</option>
-            <option value="NOI/NOI+/CTSC">NOI/NOI+/CTSC</option>
-          </select>
-        </div>
-        <div>
-          <label>时间限制 (ms)</label>
-          <input type="number" id="npTime" value="1000">
-        </div>
-        <div>
-          <label>内存限制 (MB)</label>
-          <input type="number" id="npMemory" value="256">
-        </div>
-        <div>
-          <label>题面（Markdown，支持 LaTeX）</label>
-          <textarea id="npDesc" placeholder="## 题目描述&#10;..."></textarea>
-        </div>
-        <div>
-          <div class="test-head">
-            <label style="margin:0">测试点</label>
-            <button class="btn" id="addTestRowBtn" type="button">添加测试点</button>
-          </div>
-          <div id="testRows"></div>
-        </div>
-        <div class="row" style="justify-content:flex-end">
-          <button class="btn" id="npCancel">取消</button>
-          <button class="btn" id="npSave">保存题目</button>
-        </div>
-        <div class="tag" id="npMsg"></div>
-      </div>
-    </div>`;
+  modal.innerHTML = `<div class="card"><h3>添加题目</h3><div class="admin-form">
+    <div><label>题号</label><input type="text" id="npId" placeholder="例如 P1001"></div>
+    <div><label>标题</label><input type="text" id="npTitle"></div>
+    <div><label>难度</label><select id="npDifficulty">
+      <option value="暂无评定">暂无评定</option><option value="入门">入门</option><option value="普及-">普及-</option>
+      <option value="普及/提高-">普及/提高-</option><option value="普及+/提高">普及+/提高</option>
+      <option value="提高+/省选-">提高+/省选-</option><option value="省选/NOI-">省选/NOI-</option>
+      <option value="NOI/NOI+/CTSC">NOI/NOI+/CTSC</option></select></div>
+    <div><label>时间限制 (ms)</label><input type="number" id="npTime" value="1000"></div>
+    <div><label>内存限制 (MB)</label><input type="number" id="npMemory" value="256"></div>
+    <div><label>题面（Markdown，支持 LaTeX）</label><textarea id="npDesc" placeholder="## 题目描述&#10;..."></textarea></div>
+    <div><div class="test-head"><label style="margin:0">测试点</label><button class="btn" id="addTestRowBtn" type="button">添加测试点</button></div><div id="testRows"></div></div>
+    <div class="row" style="justify-content:flex-end"><button class="btn" id="npCancel">取消</button><button class="btn" id="npSave">保存题目</button></div>
+    <div class="tag" id="npMsg"></div></div></div>`;
   $("modalRoot").appendChild(modal);
-
   const rows = $("testRows");
-
   function addTestRow(input = "", output = "") {
-    const row = document.createElement("div");
-    row.className = "test-row";
-    row.innerHTML = `
-      <textarea placeholder="输入数据" class="test-input"></textarea>
-      <textarea placeholder="期望输出" class="test-output"></textarea>
-      <button class="btn danger" type="button">删除</button>`;
-    row.querySelector(".test-input").value = input;
-    row.querySelector(".test-output").value = output;
-    row.querySelector("button").onclick = () => row.remove();
-    rows.appendChild(row);
+    const row = document.createElement("div"); row.className = "test-row";
+    row.innerHTML = `<textarea placeholder="输入数据" class="test-input"></textarea><textarea placeholder="期望输出" class="test-output"></textarea><button class="btn danger" type="button">删除</button>`;
+    row.querySelector(".test-input").value = input; row.querySelector(".test-output").value = output;
+    row.querySelector("button").onclick = () => row.remove(); rows.appendChild(row);
   }
-
-  $("addTestRowBtn").onclick = () => addTestRow();
-  addTestRow();
-
+  $("addTestRowBtn").onclick = () => addTestRow(); addTestRow();
   $("npCancel").onclick = () => modal.remove();
-
   $("npSave").onclick = async () => {
-    const id = $("npId").value.trim();
-    const title = $("npTitle").value.trim();
-    const difficulty = $("npDifficulty").value;
-    const desc = $("npDesc").value;
+    const id = $("npId").value.trim(), title = $("npTitle").value.trim();
+    const difficulty = $("npDifficulty").value, desc = $("npDesc").value;
     const time_limit = parseInt($("npTime").value, 10) || 1000;
     const memory_limit = parseInt($("npMemory").value, 10) || 256;
-
     if (!id || !title) return $("npMsg").textContent = "题号和标题不能为空";
-
     const tests = [];
     rows.querySelectorAll(".test-row").forEach(r => {
-      const inp = r.querySelector(".test-input").value;
-      const out = r.querySelector(".test-output").value;
-      if (inp.trim() !== "" || out.trim() !== "") {
-        tests.push({ input: inp, output: out });
-      }
+      const inp = r.querySelector(".test-input").value, out = r.querySelector(".test-output").value;
+      if (inp.trim() !== "" || out.trim() !== "") tests.push({ input: inp, output: out });
     });
     if (tests.length === 0) return $("npMsg").textContent = "至少需要一个测试点";
-
     $("npMsg").textContent = "保存中...";
-    const { error } = await sb.from("problems").insert({
-      id, title, description: desc, difficulty, time_limit, memory_limit, tests
-    });
+    const { error } = await sb.from("problems").insert({ id, title, description: desc, difficulty, time_limit, memory_limit, tests });
     if (error) return $("npMsg").textContent = "保存失败: " + error.message;
-
-    modal.remove();
-    await renderProblemList();
+    modal.remove(); await renderProblemList();
   };
 }
-
 async function deleteProblem(problemId, ev) {
   ev.stopPropagation();
   if (!confirm(`确定删除题目 ${problemId} 吗？`)) return;
@@ -504,160 +305,167 @@ async function deleteProblem(problemId, ev) {
   await renderProblemList();
 }
 
-/* ========== 题目列表 ========== */
 async function renderProblemList() {
   const { data: problems } = await sb.from("problems").select("*").order("id");
-  const box = $("problemList");
-  box.innerHTML = "";
-
+  const box = $("problemList"); box.innerHTML = "";
   if (currentUser) {
-    const { data: acs } = await sb.from("submissions")
-      .select("problem_id").eq("user_id", currentUser.id).eq("verdict", "AC");
+    const { data: acs } = await sb.from("submissions").select("problem_id").eq("user_id", currentUser.id).eq("verdict", "AC");
     solvedSet = new Set((acs || []).map(x => x.problem_id));
   }
-
   const isAdmin = currentProfile?.is_admin === true;
-
   (problems || []).forEach(p => {
     const { diff, cls } = diffInfo(p);
-    const div = document.createElement("div");
-    div.className = "prob-item";
-    div.innerHTML = `
-      <div>
-        <b>${p.id}</b> ${p.title}
-        <span class="${cls}">${diff}</span>
-        ${solvedSet.has(p.id) ? '<span class="AC">已通过</span>' : ''}
-      </div>
-      <div class="actions">
-        <span class="tag">${p.time_limit}ms / ${p.memory_limit}MB</span>
-        ${isAdmin ? '<button class="btn danger" type="button">删除</button>' : ''}
-      </div>`;
+    const div = document.createElement("div"); div.className = "prob-item";
+    div.innerHTML = `<div><b>${p.id}</b> ${p.title} <span class="${cls}">${diff}</span> ${solvedSet.has(p.id) ? '<span class="AC">已通过</span>' : ''}</div>
+      <div class="actions"><span class="tag">${p.time_limit}ms / ${p.memory_limit}MB</span>${isAdmin ? '<button class="btn danger" type="button">删除</button>' : ''}</div>`;
     div.onclick = () => openProblem(p);
-    if (isAdmin) {
-      div.querySelector(".btn.danger").onclick = (ev) => deleteProblem(p.id, ev);
-    }
+    if (isAdmin) div.querySelector(".btn.danger").onclick = (ev) => deleteProblem(p.id, ev);
     box.appendChild(div);
   });
 }
-
 function openProblem(p) {
-  currentProblem = p;
-  const { diff, cls } = diffInfo(p);
+  currentProblem = p; const { diff, cls } = diffInfo(p);
   $("pTitle").textContent = p.id + " " + p.title;
-  $("pMeta").innerHTML = `
-    <span class="${cls}">${diff}</span>
-    时间限制 ${p.time_limit}ms / 内存限制 ${p.memory_limit}MB / 测试点 ${(p.tests || []).length}（无 SPJ）`;
+  $("pMeta").innerHTML = `<span class="${cls}">${diff}</span> 时间限制 ${p.time_limit}ms / 内存限制 ${p.memory_limit}MB / 测试点 ${(p.tests || []).length}（无 SPJ）`;
   renderMarkdown($("pDesc"), p.description);
-  $("judgeResult").innerHTML = "";
-  show("problem");
+  $("judgeResult").innerHTML = ""; show("problem");
 }
 
-/* ========== 评测结果方块渲染 ========== */
 function renderJudgeBoxes(container, details, total) {
   container.innerHTML = "";
-  const grid = document.createElement("div");
-  grid.className = "judge-grid";
-
+  const grid = document.createElement("div"); grid.className = "judge-grid";
   for (let i = 0; i < total; i++) {
-    const d = details?.[i];
-    const box = document.createElement("div");
+    const d = details?.[i]; const box = document.createElement("div");
     const verdict = d?.verdict || "pending";
     box.className = "judge-box " + verdict;
-    box.innerHTML = `
-      <span class="idx">#${i + 1}</span>
-      <span>${d ? verdict : "..."}</span>`;
+    box.innerHTML = `<span class="idx">#${i + 1}</span><span>${d ? verdict : "..."}</span>`;
     if (d?.message) box.title = d.message;
     grid.appendChild(box);
   }
   container.appendChild(grid);
 }
 
-/* ========== 提交与评测 ========== */
+/* ========== 烟花动画 ========== */
+function launchFireworks() {
+  const canvas = $("fireworks");
+  canvas.classList.remove("hidden");
+  const ctx = canvas.getContext("2d");
+  const resize = () => { canvas.width = innerWidth; canvas.height = innerHeight; };
+  resize(); window.addEventListener("resize", resize);
+  const particles = [];
+  const colors = ["#ff5c7a","#ffb347","#3ddc97","#7c5cff","#00d4ff","#ffd479"];
+  function boom(x, y) {
+    const n = 60;
+    for (let i = 0; i < n; i++) {
+      const a = Math.random() * Math.PI * 2, s = Math.random() * 4 + 2;
+      particles.push({ x, y, vx: Math.cos(a)*s, vy: Math.sin(a)*s, life: 1, color: colors[Math.floor(Math.random()*colors.length)] });
+    }
+  }
+  let frames = 0;
+  function loop() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    if (frames % 20 === 0 && frames < 140) boom(Math.random()*canvas.width*0.8+canvas.width*0.1, Math.random()*canvas.height*0.5+canvas.height*0.1);
+    particles.forEach(p => { p.x += p.vx; p.y += p.vy; p.vy += 0.05; p.life -= 0.012; });
+    for (let i = particles.length - 1; i >= 0; i--) {
+      const p = particles[i];
+      if (p.life <= 0) { particles.splice(i, 1); continue; }
+      ctx.globalAlpha = Math.max(0, p.life);
+      ctx.fillStyle = p.color;
+      ctx.beginPath(); ctx.arc(p.x, p.y, 2.5, 0, Math.PI*2); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    frames++;
+    if (frames < 220) requestAnimationFrame(loop);
+    else { ctx.clearRect(0, 0, canvas.width, canvas.height); canvas.classList.add("hidden"); }
+  }
+  loop();
+}
+
+/* ========== 提交 ========== */
 $("submitBtn").onclick = async () => {
-  if (!currentUser) return alert("请先登录");
+  if (!currentUser) {
+    // 匿名提交：不检查冷却
+  }
   const code = $("codeArea").value;
   if (!code.trim()) return alert("代码不能为空");
 
-  const { data: can } = await sb.rpc("can_submit", { p_user_id: currentUser.id });
-  if (!can) return alert("提交过于频繁，每分钟只能评测一次");
+  if (currentUser) {
+    const { data: remain } = await sb.rpc("submit_cooldown", { p_user_id: currentUser.id });
+    if (remain && remain > 0) {
+      alert(`你还有 ${remain} 秒就能继续提交了`);
+      return;
+    }
+  }
 
   const total = (currentProblem.tests || []).length;
   $("submitMsg").textContent = "提交中...";
   $("judgeResult").innerHTML = "";
   renderJudgeBoxes($("judgeResult"), [], total);
 
-  const { data: sub, error } = await sb.from("submissions").insert({
-    user_id: currentUser.id,
+  const insertPayload = {
     problem_id: currentProblem.id,
     language: $("langSel").value,
     code,
     verdict: "pending",
     total_count: total
-  }).select().single();
+  };
+  if (currentUser) insertPayload.user_id = currentUser.id;
 
+  const { data: sub, error } = await sb.from("submissions").insert(insertPayload).select().single();
   if (error) { $("submitMsg").textContent = "提交失败: " + error.message; return; }
   $("submitMsg").textContent = "评测中...";
 
-  const { data: { session } } = await sb.auth.getSession();
+  let authToken = null;
+  if (currentUser) {
+    const { data: { session } } = await sb.auth.getSession();
+    authToken = session?.access_token;
+  }
+
+  const headers = { "Content-Type": "application/json" };
+  if (authToken) headers["Authorization"] = `Bearer ${authToken}`;
+
   const res = await fetch(`${SUPABASE_URL}/functions/v1/judge`, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      "Authorization": `Bearer ${session.access_token}`
-    },
-    body: JSON.stringify({ submission_id: sub.id })
+    method: "POST", headers, body: JSON.stringify({ submission_id: sub.id })
   });
 
-  if (!res.ok) {
-    $("submitMsg").textContent = "评测服务异常";
-    return;
-  }
+  if (!res.ok) { $("submitMsg").textContent = "评测服务异常"; return; }
   const result = await res.json();
   $("submitMsg").textContent = `评测完成：${result.verdict}（${result.ac_count}/${result.total_count}）`;
   renderJudgeBoxes($("judgeResult"), result.details || [], result.total_count || total);
+
+  if (result.verdict === "AC") launchFireworks();
   await refreshUserLabel();
   await renderProblemList();
 };
 
-/* ========== 评测记录（仅管理员可看代码） ========== */
+/* ========== 评测记录 ========== */
+let subRefreshTimer = null;
 async function loadSubmissions() {
-  const { data, error } = await sb.from("submissions")
-    .select("*, users(username,is_admin)").order("id", { ascending: false }).limit(100);
-  const tbody = $("subTable");
-  tbody.innerHTML = "";
+  const { data, error } = await sb.from("submissions").select("*, users(username,is_admin)").order("id", { ascending: false }).limit(100);
+  const tbody = $("subTable"); tbody.innerHTML = "";
   if (error) { tbody.innerHTML = `<tr><td colspan="8">加载失败</td></tr>`; return; }
-
   const viewerIsAdmin = currentProfile?.is_admin === true;
-
   (data || []).forEach(s => {
-    const author = s.users?.username || "未知";
-    const authorIsAdmin = s.users?.is_admin === true;
-    const nameHtml = authorIsAdmin
-      ? `<span class="admin-name">${author}</span>`
-      : author;
-
+    const author = s.users?.username || (s.user_id ? "未知" : "匿名");
+    const nameHtml = s.users?.is_admin ? `<span class="admin-name">${author}</span>` : author;
     const tr = document.createElement("tr");
-    tr.innerHTML = `
-      <td>${s.id}</td>
-      <td>${nameHtml}</td>
-      <td>${s.problem_id}</td>
-      <td>${s.language}</td>
-      <td class="verdict ${s.verdict}">${s.verdict}</td>
-      <td>${s.ac_count}/${s.total_count}</td>
+    tr.innerHTML = `<td>${s.id}</td><td>${nameHtml}</td><td>${s.problem_id}</td><td>${s.language}</td>
+      <td class="verdict ${s.verdict}">${s.verdict}</td><td>${s.ac_count}/${s.total_count}</td>
       <td>${new Date(s.created_at).toLocaleString()}</td>
       <td>${viewerIsAdmin ? `<button class="btn" type="button">查看</button>` : ""}</td>`;
-    if (viewerIsAdmin) {
-      tr.querySelector("button").onclick = () => viewCode(s.id);
-    }
+    if (viewerIsAdmin) tr.querySelector("button").onclick = () => viewCode(s.id);
     tbody.appendChild(tr);
   });
+  // 如果存在 pending，3 秒后自动刷新
+  if ((data || []).some(s => s.verdict === "pending")) {
+    clearTimeout(subRefreshTimer);
+    subRefreshTimer = setTimeout(() => { if (!$("view-submissions").classList.contains("hidden")) loadSubmissions(); }, 3000);
+  }
 }
-
 async function viewCode(id) {
   if (!currentProfile?.is_admin) return alert("仅管理员可查看代码");
   const { data } = await sb.from("submissions").select("code,verdict,reason,details,total_count").eq("id", id).single();
-  const modal = document.createElement("div");
-  modal.className = "modal";
+  const modal = document.createElement("div"); modal.className = "modal";
   modal.innerHTML = `<div class="card"><h3>提交 #${id}</h3>
     <pre style="background:#fff7e6;padding:12px;border-radius:8px;overflow:auto;border:1px solid #f0d9a8">${(data?.code || "").replace(/</g, "&lt;")}</pre>
     <p class="tag">结果：${data?.verdict} ${data?.reason ? (" / " + data.reason) : ""}</p>
@@ -673,53 +481,32 @@ async function loadDiscuss() {
   const sel = $("discussProblemSel");
   if (!sel.options.length) {
     const { data: problems } = await sb.from("problems").select("id,title").order("id");
-    (problems || []).forEach(p => {
-      const o = document.createElement("option");
-      o.value = p.id; o.textContent = `${p.id} ${p.title}`;
-      sel.appendChild(o);
-    });
+    (problems || []).forEach(p => { const o = document.createElement("option"); o.value = p.id; o.textContent = `${p.id} ${p.title}`; sel.appendChild(o); });
   }
-  const { data, error } = await sb.from("discussions")
-    .select("*, users(username,is_admin)").order("id", { ascending: false }).limit(100);
-  const list = $("discussList");
-  list.innerHTML = "";
+  const { data, error } = await sb.from("discussions").select("*, users(username,is_admin)").order("id", { ascending: false }).limit(100);
+  const list = $("discussList"); list.innerHTML = "";
   if (error) { list.innerHTML = `<p class="tag">加载失败</p>`; return; }
   (data || []).forEach(d => {
-    const div = document.createElement("div");
-    div.className = "discuss-item";
-    const md = document.createElement("div");
-    md.className = "md";
-    renderMarkdown(md, d.content);
+    const div = document.createElement("div"); div.className = "discuss-item";
+    const md = document.createElement("div"); md.className = "md"; renderMarkdown(md, d.content);
     const author = d.users?.username || "未知";
-    const authorHtml = d.users?.is_admin
-      ? `<span class="admin-name">${author}</span>`
-      : author;
+    const authorHtml = d.users?.is_admin ? `<span class="admin-name">${author}</span>` : author;
     div.innerHTML = `<div class="meta">${authorHtml} · ${d.problem_id} · ${new Date(d.created_at).toLocaleString()}</div>`;
-    div.appendChild(md);
-    list.appendChild(div);
+    div.appendChild(md); list.appendChild(div);
   });
 }
 $("newPostBtn").onclick = async () => {
   if (!currentUser) return alert("请先登录");
   const content = $("newPostContent").value.trim();
   if (!content) return alert("内容不能为空");
-  const { error } = await sb.from("discussions").insert({
-    user_id: currentUser.id,
-    problem_id: $("discussProblemSel").value,
-    content
-  });
+  const { error } = await sb.from("discussions").insert({ user_id: currentUser.id, problem_id: $("discussProblemSel").value, content });
   if (error) return alert("发帖失败: " + error.message);
-  $("newPostContent").value = "";
-  loadDiscuss();
+  $("newPostContent").value = ""; loadDiscuss();
 };
 
-/* ========== 初始化 ========== */
 (async () => {
   const { data: { session } } = await sb.auth.getSession();
-  if (session?.user) {
-    currentUser = session.user;
-    await refreshUserLabel();
-  }
+  if (session?.user) { currentUser = session.user; await refreshUserLabel(); }
   await renderProblemList();
 })();
 </script>
