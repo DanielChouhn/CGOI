@@ -36,40 +36,33 @@
   }
   header {
     display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 12px 20px;
+    flex-direction: column;
+    padding: 0;
     background: var(--card);
     border-bottom: 2px solid var(--mango);
     position: sticky;
     top: 0;
     z-index: 10;
   }
+  .header-top {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 20px 6px;
+  }
   header .brand { display: flex; align-items: baseline; gap: 8px; flex-shrink: 0; }
   header h1 { font-size: 18px; margin: 0; color: var(--mango-deep); font-weight: 800; letter-spacing: .5px; }
   header .subtitle { font-size: 12px; color: var(--dim); }
-  nav {
-    display: flex;
-    flex: 1;
-    gap: 6px;
-    margin: 0 12px;
-    min-width: 0;
-  }
+  .userbox { margin-left: auto; font-size: 13px; display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+  nav { display: flex; width: 100%; border-top: 1px solid var(--line); }
   nav button {
-    flex: 1;
-    background: transparent;
-    border: 1px solid var(--line);
-    color: var(--dim);
-    padding: 8px 0;
-    border-radius: 8px;
-    cursor: pointer;
-    font-size: 14px;
-    text-align: center;
-    white-space: nowrap;
+    flex: 1; background: transparent; border: none;
+    border-bottom: 3px solid transparent; color: var(--dim);
+    padding: 10px 0; cursor: pointer; font-size: 14px;
+    text-align: center; white-space: nowrap; border-radius: 0;
   }
-  nav button:hover { border-color: var(--mango); color: var(--mango-deep); }
-  nav button.on { background: var(--mango-deep); color: #fff; border-color: var(--mango-deep); }
-  .userbox { margin-left: 8px; font-size: 13px; display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+  nav button:hover { color: var(--mango-deep); background: var(--mango-soft); }
+  nav button.on { color: var(--mango-deep); font-weight: 700; border-bottom-color: var(--mango-deep); background: var(--mango-soft); }
   main { max-width: 1100px; margin: 0 auto; padding: 20px; }
   .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px; margin-bottom: 16px; }
   .prob-item {
@@ -145,10 +138,7 @@
     border-radius: 8px; display: flex; align-items: center; justify-content: center;
     font-weight: 700; font-size: 14px; background: #fff;
   }
-  .judge-box .idx {
-    position: absolute; top: 4px; left: 6px; font-size: 11px;
-    font-weight: 600; color: var(--dim);
-  }
+  .judge-box .idx { position: absolute; top: 4px; left: 6px; font-size: 11px; font-weight: 600; color: var(--dim); }
   .judge-box.AC { border-color: var(--ok); color: var(--ok); background: #ecfdf3; }
   .judge-box.WA { border-color: var(--bad); color: var(--bad); background: #fef2f2; }
   .judge-box.RE { border-color: var(--re); color: var(--re); background: #faf5ff; }
@@ -157,30 +147,36 @@
   .judge-box.SE { border-color: var(--se); color: var(--se); background: #fdf4ff; }
   .judge-box.pending { border-color: var(--warn); color: var(--warn); background: #fffbeb; }
 
-  .difficulty {
-    font-size: 12px; padding: 2px 8px; border-radius: 999px;
-    border: 1px solid var(--line); background: var(--mango-soft); color: var(--mango-deep);
-  }
-  .difficulty.none {
-    background: #f3f4f6; color: #6b7280; border-color: #d1d5db;
-  }
+  .difficulty { display: inline-block; font-size: 12px; font-weight: 700; padding: 1px 8px; border-radius: 4px; line-height: 1.6; white-space: nowrap; }
+  .difficulty.none   { color: #6b7280; background: #f3f4f6; }
+  .difficulty.red    { color: #dc2626; background: #fee2e2; }
+  .difficulty.orange { color: #d97706; background: #fef3c7; }
+  .difficulty.yellow { color: #a16207; background: #fef9c3; }
+  .difficulty.green  { color: #15803d; background: #dcfce7; }
+  .difficulty.blue   { color: #1d4ed8; background: #dbeafe; }
+  .difficulty.purple { color: #7e22ce; background: #f3e8ff; }
+  .difficulty.black  { color: #111827; background: #e5e7eb; }
+
+  .admin-name { font-weight: 800; color: #7e22ce; }
 </style>
 </head>
 <body>
 <header>
-  <div class="brand">
-    <h1>CGOI</h1>
-    <span class="subtitle">C++小游戏大全OJ</span>
+  <div class="header-top">
+    <div class="brand">
+      <h1>CGOI</h1>
+      <span class="subtitle">C++小游戏大全OJ</span>
+    </div>
+    <div class="userbox">
+      <span id="userLabel">未登录</span>
+      <button class="btn" id="authBtn">登录 / 注册</button>
+    </div>
   </div>
   <nav>
     <button data-view="problems" class="on">题目</button>
     <button data-view="submissions">评测记录</button>
     <button data-view="discuss">讨论区</button>
   </nav>
-  <div class="userbox">
-    <span id="userLabel">未登录</span>
-    <button class="btn" id="authBtn">登录 / 注册</button>
-  </div>
 </header>
 
 <main>
@@ -300,10 +296,31 @@ async function refreshUserLabel() {
   if (data) {
     currentProfile = data;
     const lv = levelFromExp(data.exp);
-    $("userLabel").textContent = `${data.username} Lv.${lv}`;
-    $("userLabel").style.color = levelColor(lv);
+    if (data.is_admin) {
+      $("userLabel").innerHTML = `<span class="admin-name">${data.username}</span> <span style="color:#7e22ce;font-weight:700">Lv.${lv} 管理员</span>`;
+    } else {
+      $("userLabel").textContent = `${data.username} Lv.${lv}`;
+      $("userLabel").style.color = levelColor(lv);
+    }
     $("addProblemBtn").classList.toggle("hidden", !data.is_admin);
   }
+}
+
+/* ========== 难度颜色映射（洛谷风格） ========== */
+function diffInfo(p) {
+  const diff = p.difficulty || "暂无评定";
+  const map = {
+    "入门": "red",
+    "普及-": "orange",
+    "普及/提高-": "yellow",
+    "普及+/提高": "green",
+    "提高+/省选-": "blue",
+    "省选/NOI-": "purple",
+    "NOI/NOI+/CTSC": "black",
+    "暂无评定": "none"
+  };
+  const cls = map[diff] || "none";
+  return { diff, cls: "difficulty " + cls };
 }
 
 /* ========== 登录 / 注册（仅用户名 + 密码） ========== */
@@ -389,7 +406,16 @@ function openAddProblemModal() {
         </div>
         <div>
           <label>难度</label>
-          <input type="text" id="npDifficulty" placeholder="留空则为暂无评定">
+          <select id="npDifficulty">
+            <option value="暂无评定">暂无评定</option>
+            <option value="入门">入门</option>
+            <option value="普及-">普及-</option>
+            <option value="普及/提高-">普及/提高-</option>
+            <option value="普及+/提高">普及+/提高</option>
+            <option value="提高+/省选-">提高+/省选-</option>
+            <option value="省选/NOI-">省选/NOI-</option>
+            <option value="NOI/NOI+/CTSC">NOI/NOI+/CTSC</option>
+          </select>
         </div>
         <div>
           <label>时间限制 (ms)</label>
@@ -442,7 +468,7 @@ function openAddProblemModal() {
   $("npSave").onclick = async () => {
     const id = $("npId").value.trim();
     const title = $("npTitle").value.trim();
-    const difficulty = $("npDifficulty").value.trim() || "暂无评定";
+    const difficulty = $("npDifficulty").value;
     const desc = $("npDesc").value;
     const time_limit = parseInt($("npTime").value, 10) || 1000;
     const memory_limit = parseInt($("npMemory").value, 10) || 256;
@@ -479,12 +505,6 @@ async function deleteProblem(problemId, ev) {
 }
 
 /* ========== 题目列表 ========== */
-function diffInfo(p) {
-  const diff = p.difficulty || "暂无评定";
-  const cls = diff === "暂无评定" ? "difficulty none" : "difficulty";
-  return { diff, cls };
-}
-
 async function renderProblemList() {
   const { data: problems } = await sb.from("problems").select("*").order("id");
   const box = $("problemList");
@@ -599,29 +619,43 @@ $("submitBtn").onclick = async () => {
   await renderProblemList();
 };
 
-/* ========== 评测记录 ========== */
+/* ========== 评测记录（仅管理员可看代码） ========== */
 async function loadSubmissions() {
   const { data, error } = await sb.from("submissions")
-    .select("*, users(username)").order("id", { ascending: false }).limit(100);
+    .select("*, users(username,is_admin)").order("id", { ascending: false }).limit(100);
   const tbody = $("subTable");
   tbody.innerHTML = "";
   if (error) { tbody.innerHTML = `<tr><td colspan="8">加载失败</td></tr>`; return; }
+
+  const viewerIsAdmin = currentProfile?.is_admin === true;
+
   (data || []).forEach(s => {
+    const author = s.users?.username || "未知";
+    const authorIsAdmin = s.users?.is_admin === true;
+    const nameHtml = authorIsAdmin
+      ? `<span class="admin-name">${author}</span>`
+      : author;
+
     const tr = document.createElement("tr");
     tr.innerHTML = `
       <td>${s.id}</td>
-      <td>${s.users?.username || "未知"}</td>
+      <td>${nameHtml}</td>
       <td>${s.problem_id}</td>
       <td>${s.language}</td>
       <td class="verdict ${s.verdict}">${s.verdict}</td>
       <td>${s.ac_count}/${s.total_count}</td>
       <td>${new Date(s.created_at).toLocaleString()}</td>
-      <td><button class="btn" onclick="viewCode(${s.id})">代码</button></td>`;
+      <td>${viewerIsAdmin ? `<button class="btn" type="button">查看</button>` : ""}</td>`;
+    if (viewerIsAdmin) {
+      tr.querySelector("button").onclick = () => viewCode(s.id);
+    }
     tbody.appendChild(tr);
   });
 }
+
 async function viewCode(id) {
-  const { data } = await sb.from("submissions").select("code,verdict,reason,details").eq("id", id).single();
+  if (!currentProfile?.is_admin) return alert("仅管理员可查看代码");
+  const { data } = await sb.from("submissions").select("code,verdict,reason,details,total_count").eq("id", id).single();
   const modal = document.createElement("div");
   modal.className = "modal";
   modal.innerHTML = `<div class="card"><h3>提交 #${id}</h3>
@@ -631,7 +665,7 @@ async function viewCode(id) {
     <button class="btn" style="margin-top:12px" onclick="this.closest('.modal').remove()">关闭</button></div>`;
   $("modalRoot").appendChild(modal);
   const details = data?.details || [];
-  renderJudgeBoxes($("modalJudge"), details, details.length);
+  renderJudgeBoxes($("modalJudge"), details, data?.total_count || details.length);
 }
 
 /* ========== 讨论区 ========== */
@@ -646,7 +680,7 @@ async function loadDiscuss() {
     });
   }
   const { data, error } = await sb.from("discussions")
-    .select("*, users(username)").order("id", { ascending: false }).limit(100);
+    .select("*, users(username,is_admin)").order("id", { ascending: false }).limit(100);
   const list = $("discussList");
   list.innerHTML = "";
   if (error) { list.innerHTML = `<p class="tag">加载失败</p>`; return; }
@@ -656,7 +690,11 @@ async function loadDiscuss() {
     const md = document.createElement("div");
     md.className = "md";
     renderMarkdown(md, d.content);
-    div.innerHTML = `<div class="meta">${d.users?.username || "未知"} · ${d.problem_id} · ${new Date(d.created_at).toLocaleString()}</div>`;
+    const author = d.users?.username || "未知";
+    const authorHtml = d.users?.is_admin
+      ? `<span class="admin-name">${author}</span>`
+      : author;
+    div.innerHTML = `<div class="meta">${authorHtml} · ${d.problem_id} · ${new Date(d.created_at).toLocaleString()}</div>`;
     div.appendChild(md);
     list.appendChild(div);
   });
