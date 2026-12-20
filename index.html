@@ -11,57 +11,69 @@
 <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
 <style>
   :root {
-    --bg: #fffaf0; --card: #ffffff; --line: #f0d9a8; --txt: #2b2416; --dim: #8a7a5c;
-    --mango: #f5a623; --mango-deep: #d48806; --mango-soft: #fff7e6;
-    --ok: #16a34a; --bad: #dc2626; --warn: #d97706;
-    --re: #7e22ce; --black: #111827; --ce: #eab308; --se: #c026d3;
+    --bg: #f4f7fb;
+    --card: #ffffff;
+    --line: #d6e2f0;
+    --txt: #1a2233;
+    --dim: #5c6b82;
+    --blue: #2563eb;
+    --blue-deep: #1d4ed8;
+    --blue-soft: #e8f0fe;
+    --ok: #16a34a;
+    --bad: #dc2626;
+    --warn: #d97706;
+    --re: #7e22ce;
+    --black: #111827;
+    --ce: #eab308;
+    --se: #c026d3;
   }
   * { box-sizing: border-box; }
   body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--bg); color: var(--txt); }
-  header { display: flex; flex-direction: column; padding: 0; background: var(--card); border-bottom: 2px solid var(--mango); position: sticky; top: 0; z-index: 10; }
+  header { display: flex; flex-direction: column; padding: 0; background: var(--card); border-bottom: 2px solid var(--blue); position: sticky; top: 0; z-index: 10; }
   .header-top { display: flex; align-items: center; gap: 12px; padding: 10px 20px 6px; }
   header .brand { display: flex; align-items: baseline; gap: 8px; flex-shrink: 0; }
-  header h1 { font-size: 18px; margin: 0; color: var(--mango-deep); font-weight: 800; letter-spacing: .5px; }
+  header h1 { font-size: 18px; margin: 0; color: var(--blue-deep); font-weight: 800; letter-spacing: .5px; }
   header .subtitle { font-size: 12px; color: var(--dim); }
   .userbox { margin-left: auto; font-size: 13px; display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
   nav { display: flex; width: 100%; border-top: 1px solid var(--line); }
   nav button { flex: 1; background: transparent; border: none; border-bottom: 3px solid transparent; color: var(--dim); padding: 10px 0; cursor: pointer; font-size: 14px; text-align: center; white-space: nowrap; border-radius: 0; }
-  nav button:hover { color: var(--mango-deep); background: var(--mango-soft); }
-  nav button.on { color: var(--mango-deep); font-weight: 700; border-bottom-color: var(--mango-deep); background: var(--mango-soft); }
+  nav button:hover { color: var(--blue-deep); background: var(--blue-soft); }
+  nav button.on { color: var(--blue-deep); font-weight: 700; border-bottom-color: var(--blue-deep); background: var(--blue-soft); }
   main { max-width: 1100px; margin: 0 auto; padding: 20px; }
   .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px; margin-bottom: 16px; }
   .prob-item { display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; border: 1px solid var(--line); border-radius: 8px; margin-bottom: 8px; cursor: pointer; background: #fff; }
-  .prob-item:hover { border-color: var(--mango); background: var(--mango-soft); }
+  .prob-item:hover { border-color: var(--blue); background: var(--blue-soft); }
   .prob-item .actions { display: flex; gap: 8px; align-items: center; }
   .tag { font-size: 12px; color: var(--dim); }
-  .md h1, .md h2, .md h3 { color: var(--mango-deep); }
-  .md pre { background: var(--mango-soft); padding: 12px; border-radius: 8px; overflow: auto; border: 1px solid var(--line); }
-  .md code { background: var(--mango-soft); padding: 2px 5px; border-radius: 4px; }
-  textarea { width: 100%; min-height: 220px; background: #fffdf7; color: var(--txt); border: 1px solid var(--line); border-radius: 8px; padding: 12px; font-family: ui-monospace, monospace; font-size: 13px; }
-  textarea:focus { outline: 2px solid var(--mango); border-color: var(--mango); }
-  select, button.btn { background: var(--mango-deep); color: #fff; border: none; padding: 8px 16px; border-radius: 8px; cursor: pointer; font-size: 14px; }
-  button.btn:hover { background: #b97405; }
+  .md h1, .md h2, .md h3 { color: var(--blue-deep); }
+  .md pre { background: var(--blue-soft); padding: 12px; border-radius: 8px; overflow: auto; border: 1px solid var(--line); }
+  .md code { background: var(--blue-soft); padding: 2px 5px; border-radius: 4px; }
+  textarea { width: 100%; min-height: 220px; background: #fbfdff; color: var(--txt); border: 1px solid var(--line); border-radius: 8px; padding: 12px; font-family: ui-monospace, monospace; font-size: 13px; }
+  textarea:focus { outline: 2px solid var(--blue); border-color: var(--blue); }
+  select, button.btn { background: var(--blue-deep); color: #fff; border: none; padding: 8px 16px; border-radius: 8px; cursor: pointer; font-size: 14px; }
+  button.btn:hover { background: #1e40af; }
   button.btn.danger { background: var(--bad); }
   button.btn.danger:hover { background: #b91c1c; }
   select { background: #fff; border: 1px solid var(--line); color: var(--txt); }
   .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 12px 0; }
   table { width: 100%; border-collapse: collapse; font-size: 13px; }
   th, td { border-bottom: 1px solid var(--line); padding: 10px 8px; text-align: left; }
-  th { color: var(--mango-deep); background: var(--mango-soft); }
+  th { color: var(--blue-deep); background: var(--blue-soft); }
   .verdict { font-weight: 700; }
   .AC { color: var(--ok); } .WA { color: var(--bad); } .RE { color: var(--re); }
   .TLE, .MLE, .UKE { color: var(--black); } .CE { color: var(--ce); } .SE { color: var(--se); }
   .pending { color: var(--warn); }
-  .discuss-item { border: 1px solid var(--line); border-radius: 8px; padding: 12px; margin-bottom: 10px; background: #fff; }
+  .discuss-item { border: 1px solid var(--line); border-radius: 8px; padding: 12px; margin-bottom: 10px; background: #fff; position: relative; }
   .discuss-item .meta { font-size: 12px; color: var(--dim); margin-bottom: 6px; }
+  .discuss-item .del-post { position: absolute; top: 8px; right: 8px; }
   .hidden { display: none; }
-  .modal { position: fixed; inset: 0; background: rgba(43,36,22,.4); display: flex; align-items: center; justify-content: center; z-index: 20; }
+  .modal { position: fixed; inset: 0; background: rgba(26,34,51,.4); display: flex; align-items: center; justify-content: center; z-index: 20; }
   .modal .card { max-width: 800px; width: 90%; max-height: 85vh; overflow: auto; }
   .auth-form { display: flex; flex-direction: column; gap: 10px; max-width: 360px; margin: 0 auto; }
   .auth-form input { padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; font-size: 14px; background: #fff; color: var(--txt); }
-  .auth-form input:focus { outline: 2px solid var(--mango); border-color: var(--mango); }
-  .auth-form button { background: var(--mango-deep); color: #fff; border: none; padding: 10px; border-radius: 8px; cursor: pointer; font-size: 14px; }
-  .auth-form button:hover { background: #b97405; }
+  .auth-form input:focus { outline: 2px solid var(--blue); border-color: var(--blue); }
+  .auth-form button { background: var(--blue-deep); color: #fff; border: none; padding: 10px; border-radius: 8px; cursor: pointer; font-size: 14px; }
+  .auth-form button:hover { background: #1e40af; }
   .auth-msg { font-size: 13px; color: var(--dim); text-align: center; }
   .admin-form { display: flex; flex-direction: column; gap: 12px; }
   .admin-form label { font-size: 13px; color: var(--dim); display: block; margin-bottom: 4px; }
@@ -345,7 +357,6 @@ function renderJudgeBoxes(container, details, total) {
   container.appendChild(grid);
 }
 
-/* ========== 烟花动画 ========== */
 function launchFireworks() {
   const canvas = $("fireworks");
   canvas.classList.remove("hidden");
@@ -353,7 +364,7 @@ function launchFireworks() {
   const resize = () => { canvas.width = innerWidth; canvas.height = innerHeight; };
   resize(); window.addEventListener("resize", resize);
   const particles = [];
-  const colors = ["#ff5c7a","#ffb347","#3ddc97","#7c5cff","#00d4ff","#ffd479"];
+  const colors = ["#2563eb","#60a5fa","#93c5fd","#1d4ed8","#38bdf8","#bfdbfe"];
   function boom(x, y) {
     const n = 60;
     for (let i = 0; i < n; i++) {
@@ -381,20 +392,13 @@ function launchFireworks() {
   loop();
 }
 
-/* ========== 提交 ========== */
 $("submitBtn").onclick = async () => {
-  if (!currentUser) {
-    // 匿名提交：不检查冷却
-  }
   const code = $("codeArea").value;
   if (!code.trim()) return alert("代码不能为空");
 
   if (currentUser) {
     const { data: remain } = await sb.rpc("submit_cooldown", { p_user_id: currentUser.id });
-    if (remain && remain > 0) {
-      alert(`你还有 ${remain} 秒就能继续提交了`);
-      return;
-    }
+    if (remain && remain > 0) { alert(`你还有 ${remain} 秒就能继续提交了`); return; }
   }
 
   const total = (currentProblem.tests || []).length;
@@ -422,13 +426,17 @@ $("submitBtn").onclick = async () => {
   }
 
   const headers = { "Content-Type": "application/json" };
-  if (authToken) headers["Authorization"] = `Bearer ${authToken}`;
+  headers["Authorization"] = `Bearer ${authToken || SUPABASE_ANON_KEY}`;
 
   const res = await fetch(`${SUPABASE_URL}/functions/v1/judge`, {
     method: "POST", headers, body: JSON.stringify({ submission_id: sub.id })
   });
 
-  if (!res.ok) { $("submitMsg").textContent = "评测服务异常"; return; }
+  if (!res.ok) {
+    const text = await res.text();
+    $("submitMsg").textContent = `评测服务异常 (${res.status}): ${text.slice(0, 120)}`;
+    return;
+  }
   const result = await res.json();
   $("submitMsg").textContent = `评测完成：${result.verdict}（${result.ac_count}/${result.total_count}）`;
   renderJudgeBoxes($("judgeResult"), result.details || [], result.total_count || total);
@@ -438,7 +446,6 @@ $("submitBtn").onclick = async () => {
   await renderProblemList();
 };
 
-/* ========== 评测记录 ========== */
 let subRefreshTimer = null;
 async function loadSubmissions() {
   const { data, error } = await sb.from("submissions").select("*, users(username,is_admin)").order("id", { ascending: false }).limit(100);
@@ -456,7 +463,6 @@ async function loadSubmissions() {
     if (viewerIsAdmin) tr.querySelector("button").onclick = () => viewCode(s.id);
     tbody.appendChild(tr);
   });
-  // 如果存在 pending，3 秒后自动刷新
   if ((data || []).some(s => s.verdict === "pending")) {
     clearTimeout(subRefreshTimer);
     subRefreshTimer = setTimeout(() => { if (!$("view-submissions").classList.contains("hidden")) loadSubmissions(); }, 3000);
@@ -467,7 +473,7 @@ async function viewCode(id) {
   const { data } = await sb.from("submissions").select("code,verdict,reason,details,total_count").eq("id", id).single();
   const modal = document.createElement("div"); modal.className = "modal";
   modal.innerHTML = `<div class="card"><h3>提交 #${id}</h3>
-    <pre style="background:#fff7e6;padding:12px;border-radius:8px;overflow:auto;border:1px solid #f0d9a8">${(data?.code || "").replace(/</g, "&lt;")}</pre>
+    <pre style="background:#e8f0fe;padding:12px;border-radius:8px;overflow:auto;border:1px solid #d6e2f0">${(data?.code || "").replace(/</g, "&lt;")}</pre>
     <p class="tag">结果：${data?.verdict} ${data?.reason ? (" / " + data.reason) : ""}</p>
     <div id="modalJudge"></div>
     <button class="btn" style="margin-top:12px" onclick="this.closest('.modal').remove()">关闭</button></div>`;
@@ -476,7 +482,6 @@ async function viewCode(id) {
   renderJudgeBoxes($("modalJudge"), details, data?.total_count || details.length);
 }
 
-/* ========== 讨论区 ========== */
 async function loadDiscuss() {
   const sel = $("discussProblemSel");
   if (!sel.options.length) {
@@ -486,14 +491,28 @@ async function loadDiscuss() {
   const { data, error } = await sb.from("discussions").select("*, users(username,is_admin)").order("id", { ascending: false }).limit(100);
   const list = $("discussList"); list.innerHTML = "";
   if (error) { list.innerHTML = `<p class="tag">加载失败</p>`; return; }
+  const isAdmin = currentProfile?.is_admin === true;
   (data || []).forEach(d => {
     const div = document.createElement("div"); div.className = "discuss-item";
     const md = document.createElement("div"); md.className = "md"; renderMarkdown(md, d.content);
     const author = d.users?.username || "未知";
     const authorHtml = d.users?.is_admin ? `<span class="admin-name">${author}</span>` : author;
     div.innerHTML = `<div class="meta">${authorHtml} · ${d.problem_id} · ${new Date(d.created_at).toLocaleString()}</div>`;
+    if (isAdmin) {
+      const btn = document.createElement("button");
+      btn.className = "btn danger del-post";
+      btn.textContent = "删除";
+      btn.onclick = () => deletePost(d.id);
+      div.appendChild(btn);
+    }
     div.appendChild(md); list.appendChild(div);
   });
+}
+async function deletePost(postId) {
+  if (!confirm("确定删除这条帖子吗？")) return;
+  const { error } = await sb.from("discussions").delete().eq("id", postId);
+  if (error) return alert("删除失败: " + error.message);
+  loadDiscuss();
 }
 $("newPostBtn").onclick = async () => {
   if (!currentUser) return alert("请先登录");
